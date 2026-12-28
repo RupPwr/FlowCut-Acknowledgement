@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlowCut Acknowledgments and Open-Source Credits</title>
-<meta name="description" content="Open-source software, shaders and libraries shipped inside the FlowCut Android media editor.">
+<title>FlowCut Open Source Licenses</title>
 </head>
 <body style="margin:0;background:#fff">
-
-<!-- Blogger: copy everything from <style> to the closing </div> of .fc-policy into HTML view -->
+<style> to the closing </div> of .fc-policy into HTML view -->
 <style> to the closing </div> of .fc-policy into HTML view -->
 <style>
 .fc-policy{color-scheme:light;--bg:#fff;--fg:#121212;--muted:#121212;--line:#d4d4d4;--soft:#fff;--accent:#121212;
@@ -43,33 +41,31 @@
 }
 .fc-policy table{font-size:.85rem}
 @media (max-width:560px){.fc-policy td[data-label]::before{content:attr(data-label) ": ";font-weight:700}}
+.fc-policy pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.78rem;line-height:1.5;border:1px solid var(--line);border-radius:6px;padding:12px}
+.fc-policy pre code{font-size:inherit;padding:0;background:none}
+.fc-policy hr{border:0;margin:0}
 </style>
-
 <div class="fc-policy">
 <div class="wrap">
 <h1>FlowCut — Acknowledgments &amp; Open-Source Credits</h1>
-<p><strong>Last Updated:</strong> December 26, 2026<br />
-<strong>Application:</strong> FlowCut (<code>com.flowcut.app</code>)<br />
-<strong>Developer:</strong> FlowCut Team<br />
-<strong>Contact:</strong> <a href="mailto:support.ruplebs@gmail.com">support.ruplebs@gmail.com</a><br />
-<strong>In-App Offline Viewer:</strong> <strong>Settings → Legal → Licenses</strong></p>
+<p><strong>Last Updated:</strong> December 26, 2026<br><strong>Application:</strong> FlowCut (<code>com.flowcut.app</code>)<br><strong>Developer:</strong> FlowCut Team<br><strong>Contact:</strong> <a href="mailto:support.ruplebs@gmail.com">support.ruplebs@gmail.com</a><br><strong>Hosted URL:</strong> <a href="https://ruppwr.github.io/FlowCut-Acknowledgement/">https://ruppwr.github.io/FlowCut-Acknowledgement/</a><br><strong>In-App Access:</strong> <strong>Settings → Legal → Acknowledgements</strong></p>
 <p>FlowCut is built with gratitude on top of open-source software, Android platform technologies, and creative community contributions. <strong>This document acknowledges every runtime library, native binary, shader collection, embedded notice, and built-in resource actually shipped inside FlowCut.</strong></p>
-<nav aria-label="Table of Contents"><ol><li><a href="#s1">Core Native Media &amp; Audio Engines</a></li><li><a href="#s2">On-Device Machine Learning &amp; Google Libraries</a></li><li><a href="#s3">AndroidX, Jetpack Compose &amp; Kotlin Ecosystem</a></li><li><a href="#s4">Community GLSL Transition Shaders (<code>gl-transitions</code>)</a></li><li><a href="#s5">Original FlowCut Assets &amp; Platform Technologies</a></li><li><a href="#s6">Offline License Bundle &amp; Complete Inventory</a></li></ol></nav>
-<h2 id="s1">1. Core Native Media &amp; Audio Engines</h2>
+<hr>
+<h2 id="1-core-native-media--audio-engines">1. Core Native Media &amp; Audio Engines</h2>
 <h3>FFmpeg 7.1 — GNU LGPL v2.1 or later</h3>
 <ul>
 <li><strong>Components:</strong> <code>libavutil.so</code>, <code>libavcodec.so</code>, <code>libavformat.so</code>, <code>libswresample.so</code>, <code>libswscale.so</code></li>
 <li><strong>Copyright:</strong> © The FFmpeg developers (<a href="https://ffmpeg.org">https://ffmpeg.org</a>)</li>
 <li><strong>License:</strong> GNU Lesser General Public License v2.1 or later (<code>LGPL-2.1-or-later</code>; full text bundled offline as <code>assets/licenses/LGPL-2.1.txt</code>)</li>
 <li><strong>Compliance &amp; Build:</strong> Dynamically linked unversioned shared libraries (<code>.so</code>, 16 KB <code>PT_LOAD</code> aligned for Android 15/16), compiled strictly with <code>--disable-gpl --disable-nonfree --disable-version3 --enable-shared --disable-static --disable-network --enable-protocol=file,pipe</code>.</li>
-<li><strong>Source Code Fulfillment Offer:</strong> FFmpeg 7.1 source tarball (<a href="https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz">https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz</a>), our build script (<code>scripts/setup_ffmpeg_android.sh</code>), and the unversioned SONAME configure patch are available upon request via <strong><a href="mailto:support.ruplebs@gmail.com">support.ruplebs@gmail.com</a></strong>.</li>
+<li><strong>Source Code Fulfillment Offer (LGPL-2.1 §6(c)):</strong> FFmpeg 7.1 source tarball (<a href="https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz">https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz</a>), our build script (<code>scripts/setup_ffmpeg_android.sh</code>), and the unversioned SONAME <code>configure</code> patch (modified December 2026) are available via a written offer valid for at least three years from distribution, for a charge no more than the cost of performing this distribution, by emailing <strong><a href="mailto:support.ruplebs@gmail.com">support.ruplebs@gmail.com</a></strong>.</li>
 </ul>
 <h4>Embedded Third-Party Notices Compiled Inside FFmpeg 7.1</h4>
 <ul>
 <li><strong>Independent JPEG Group (IJG):</strong> <em><strong>This software is based in part on the work of the Independent JPEG Group.</strong></em> (<code>libavcodec/jfdctfst.c</code>, <code>jfdctint_template.c</code>, <code>jrevdct.c</code> — Copyright © 1991–1996 Thomas G. Lane.)</li>
 <li><strong>libjpeg-turbo Armv8 NEON optimizations</strong> (<code>libavcodec/aarch64/fdctdsp_neon.S</code>, zlib-style license): Copyright © 2009–2011 Nokia Corporation / Siarhei Siamashka; © 2013–2014 Linaro Limited / Ragesh Radhakrishnan; © 2014–2016, 2020 D. R. Commander; © 2015–2018 Matthieu Darbois; © 2016 Siarhei Siamashka.</li>
 <li><strong>MIT-Licensed Modules:</strong> <code>libavcodec/arm/jrevdct_arm.S</code> (Lionel Ulmer, 2001); <code>libavformat/oggdec.c</code>, <code>oggparseogm.c</code>, <code>oggparsevorbis.c</code> (Michael Ahlberg, Måns Rullgård, 2005); <code>oggparsespeex.c</code> (Reimar Döffinger, 2008); <code>oggparsetheora.c</code> (Matthieu CASTET, Alex Beregszaszi, 2005); <code>libavutil/avsscanf.c</code> (Rich Felker, et al., 2005–2014).</li>
-<li><strong>BSD 3-Clause Modules:</strong> <code>libavcodec/arm/vp8dsp_armv6.S</code> (ported from libvpx — Google Inc., Rob Clark, Mans Rullgard, 2010–2011); <code>libavutil/fixed_dsp.c</code> (MIPS Technologies, Inc., 2012); <code>libavutil/uuid.c</code> (Theodore Ts'o, 1996–1997; Pierre-Anthony Lemieux, Zane van Iperen, 2022).</li>
+<li><strong>BSD 3-Clause Modules:</strong> <code>libavcodec/arm/vp8dsp_armv6.S</code> (ported from libvpx — Google Inc., Rob Clark, Mans Rullgard, 2010–2011); <code>libavutil/fixed_dsp.c</code> (MIPS Technologies, Inc., 2012); <code>libavutil/uuid.c</code> (Theodore Ts&#39;o, 1996–1997; Pierre-Anthony Lemieux, Zane van Iperen, 2022).</li>
 <li><strong>ISC License:</strong> <code>libavcodec/faandct.c</code> (Michael Niedermayer, Roman Shaposhnik, 2003).</li>
 <li><strong>zlib License:</strong> <code>libavutil/adler32.c</code> (Mark Adler, 1995).</li>
 <li><strong>Public Domain:</strong> <code>libavutil/sha.c</code>.</li>
@@ -92,26 +88,29 @@
 <li><strong>Copyright:</strong> © 1995–2022 Jean-loup Gailly and Mark Adler (<a href="https://zlib.net">https://zlib.net</a>)</li>
 <li><strong>Full text:</strong> <code>assets/licenses/ZLIB-LICENSE.txt</code>.</li>
 </ul>
-<h2 id="s2">2. On-Device Machine Learning &amp; Google Libraries</h2>
+<hr>
+<h2 id="2-on-device-machine-learning--google-libraries">2. On-Device Machine Learning &amp; Google Libraries</h2>
 <h3>Google ML Kit Selfie Segmentation — Google APIs / ML Kit Terms of Service</h3>
 <ul>
 <li><strong>Artifact:</strong> <code>com.google.mlkit:segmentation-selfie:16.0.0-beta6</code> (bundled offline on-device model, <code>libxeno_native.so</code>)</li>
-<li><strong>Role in FlowCut:</strong> Powers FlowCut's on-device <strong>Auto Cutout</strong> subject segmentation feature (user images and video frames stay strictly on device).</li>
+<li><strong>Role in FlowCut:</strong> Powers FlowCut&#39;s on-device <strong>Auto Cutout</strong> subject segmentation feature (user images and video frames stay strictly on device).</li>
 <li><strong>Terms &amp; Disclosures:</strong> <a href="https://developers.google.com/ml-kit/terms">ML Kit Terms</a> · <a href="https://developers.google.com/ml-kit/android-data-disclosure">Android Data Disclosure</a></li>
 <li><strong>Transitive Support Artifacts:</strong> <code>com.google.mlkit:{common,mediapipe-internal,vision-common,vision-interfaces}</code>, <code>com.google.android.gms:{play-services-base,play-services-basement,play-services-tasks}</code>, <code>com.google.android.odml:image</code>, <code>com.google.android.datatransport:{transport-api,transport-backend-cct,transport-runtime}</code> (Apache 2.0), <code>com.google.firebase:{firebase-annotations,firebase-components,firebase-encoders,firebase-encoders-json}</code> (Apache 2.0; <em>Analytics/Crashlytics NOT used</em>), and <code>javax.inject:javax.inject:1</code> (Apache 2.0).</li>
 </ul>
-<h3>Google Guava ListenableFuture — Apache License 2.0</h3>
+<h3>Google Guava — Apache License 2.0</h3>
 <ul>
-<li><strong>Artifact:</strong> <code>com.google.guava:listenablefuture:1.0</code> (transitive via <code>androidx.concurrent:concurrent-futures</code>)</li>
+<li><strong>Artifacts:</strong> <code>com.google.guava:guava:33.3.1-android</code>, <code>com.google.guava:failureaccess:1.0.2</code> (transitive via <code>androidx.media3:media3-common:1.5.1</code> &amp; <code>androidx.concurrent:concurrent-futures</code>)</li>
 <li><strong>Copyright:</strong> © Google LLC.</li>
 </ul>
-<h2 id="s3">3. AndroidX, Jetpack Compose &amp; Kotlin Ecosystem</h2>
+<hr>
+<h2 id="3-androidx-jetpack-compose--kotlin-ecosystem">3. AndroidX, Jetpack Compose &amp; Kotlin Ecosystem</h2>
 <h3>AndroidX &amp; Jetpack Compose — Apache License 2.0</h3>
 <ul>
 <li><strong>Copyright:</strong> © The Android Open Source Project / Google LLC</li>
-<li><strong>Key Artifacts:</strong>
-<ul>
-<li>Jetpack Compose BOM <code>2024.10.00</code> (Compose <code>1.7.4</code>, Material 3 <code>1.3.0</code>, Material Icons Extended)</li>
+<li><strong>Key Artifacts:</strong><ul>
+<li>Jetpack Compose BOM <code>2024.10.00</code> (Compose <code>1.7.4</code>, Material 3 <code>1.3.0</code>, transitive <code>material-icons-core</code>)</li>
+<li>AndroidX <strong>Media3 ExoPlayer <code>1.5.1</code></strong> (<code>media3-exoplayer</code>, <code>common</code>, <code>container</code>, <code>database</code>, <code>datasource</code>, <code>decoder</code>, <code>extractor</code>)</li>
+<li>AndroidX <strong>ExifInterface <code>1.3.6</code></strong> (transitive via Media3)</li>
 <li>AndroidX Activity Compose <code>1.9.3</code>, Lifecycle ViewModel &amp; Runtime Compose <code>2.8.7</code>, Core <code>1.13.1</code></li>
 <li>AndroidX <strong>Emoji2 &amp; Emoji2-Bundled <code>1.5.0</code></strong> (bundles offline <strong>Noto Color Emoji</strong> font for consistent emoji rendering without network downloads)</li>
 <li>AndroidX <strong>Metrics Performance (<code>JankStats</code>) <code>1.0.0-beta01</code></strong> (in-memory local frame-timing tuning only)</li>
@@ -125,11 +124,11 @@
 <li><strong>Copyright:</strong> © JetBrains s.r.o. and contributors</li>
 <li><strong>Artifacts:</strong> Kotlin <code>2.0.21</code> (<code>kotlin-stdlib</code>), <code>kotlinx.coroutines</code> <code>1.9.0</code>, <code>kotlinx.serialization</code> <code>1.7.3</code>, and <code>org.jetbrains:annotations:23.0.0</code>.</li>
 </ul>
-<h2 id="s4">4. Community GLSL Transition Shaders (<code>gl-transitions</code>)</h2>
+<hr>
+<h2 id="4-community-glsl-transition-shaders-gl-transitions">4. Community GLSL Transition Shaders (<code>gl-transitions</code>)</h2>
 <p>FlowCut gratefully credits the open-source <strong><code>gl-transitions</code></strong> community (<a href="https://github.com/gl-transitions/gl-transitions">https://github.com/gl-transitions/gl-transitions</a>, commit <code>938f483816ad85bfb93d5ea20201e9be211f3d07</code>) for <strong>482 unique community transition shaders (IDs 500–981)</strong> located in <code>app/src/main/assets/transitions/gl/</code>:</p>
 <ul>
-<li><strong>480 Transitions — MIT License</strong> (<code>assets/licenses/MIT-GL-TRANSITIONS.txt</code>), including embedded attributions:
-<ul>
+<li><strong>480 Transitions — MIT License</strong> (<code>assets/licenses/MIT-GL-TRANSITIONS.txt</code>), including embedded attributions:<ul>
 <li><strong>Ashima Arts / Ian McEwan</strong> — 2D Simplex Noise (<code>webgl-noise</code>, MIT) used in <code>LuminanceMelt</code></li>
 <li><strong>Evan Wallace</strong> — <code>glfx.js</code> (MIT) referenced in <code>CrossZoom</code></li>
 <li><strong>Mark Craig</strong> — © 2022 notices (MIT) in <code>Rolls</code>, <code>RotateScaleVanish</code>, and <code>Slides</code></li>
@@ -140,19 +139,28 @@
 <li><strong>1 Transition (<code>StereoViewer</code>) — BSD 2-Clause License</strong> (<code>assets/licenses/BSD-2-CLAUSE-STEREOVIEWER.txt</code>) — Copyright © 2016 Theodore K Schundler. All rights reserved.</li>
 </ul>
 <p><em>Complete per-transition author, license, and exclusion audit logs are bundled offline inside <code>assets/licenses/GL_TRANSITIONS_ATTRIBUTION.txt</code>.</em></p>
-<h2 id="s5">5. Original FlowCut Assets &amp; Platform Technologies</h2>
+<hr>
+<h2 id="5-original-flowcut-assets--platform-technologies">5. Original FlowCut Assets &amp; Platform Technologies</h2>
 <ul>
-<li><strong>Original Shaders:</strong> Core GLSL transitions (<code>0–399</code>), Cinema Pack transitions (<code>400–499</code>), and FlowCut's custom video/color/effect/mosaic/mask/chroma-key OpenGL ES 3.0 shaders are original works of <strong>FlowCut Team</strong>.</li>
-<li><strong>Original Audio &amp; Preview Artwork:</strong> Transition SFX WAV files (<code>assets/transitions/sfx/*.wav</code>), synthesized built-in music presets, and all 29 filter/effect/mosaic/transition preview thumbnail JPEGs are 100% procedurally generated original assets (zero third-party stock audio or photos).</li>
-<li><strong>Fonts:</strong> Built-in text styles map to <strong>Android system fonts</strong> — zero third-party <code>.ttf</code>/<code>.otf</code> font files are bundled inside the APK.</li>
-<li><strong>Android Platform APIs:</strong> Built on Android <code>MediaCodec</code>, <code>MediaStore</code> (Scoped Storage), <code>OpenGL ES 3.0 / EGL</code>, <code>AAudio / OpenSL ES</code>, <code>JobScheduler</code>, and the Android NDK. <strong>Android</strong> is a trademark of Google LLC.</li>
+<li><p><strong>Original Shaders:</strong> Core GLSL transitions (<code>0–399</code>), Cinema Pack transitions (<code>400–499</code>), and FlowCut&#39;s custom video/color/effect/mosaic/mask/chroma-key OpenGL ES 3.0 shaders are original works of <strong>FlowCut Team</strong>.</p>
+</li>
+<li><p><strong>Original Audio &amp; Preview Artwork:</strong> Transition SFX WAV files (<code>assets/transitions/sfx/*.wav</code>), synthesized built-in music presets, and all 29 filter/effect/mosaic/transition preview thumbnail JPEGs are 100% procedurally generated original assets (zero third-party stock audio or photos).</p>
+</li>
+<li><p><strong>Fonts:</strong> Built-in text styles map to <strong>Android system fonts</strong> — zero third-party <code>.ttf</code>/<code>.otf</code> font files are bundled inside the APK.</p>
+</li>
+<li><p><strong>Android Platform APIs:</strong> Built on Android <code>MediaCodec</code>, <code>MediaStore</code> (Scoped Storage), <code>OpenGL ES 3.0 / EGL</code>, <code>AAudio / OpenSL ES</code>, <code>JobScheduler</code>, and the Android NDK. <strong>Android</strong> is a trademark of Google LLC.</p>
+</li>
+<li><p><strong>Lucide Icons &amp; Feather-Derived Subset (ISC + MIT):</strong> Only 173 unique base icons (178 <code>ImageVector</code> properties including 5 <code>*Filled</code> variants) used by FlowCut are compiled into <code>LucideVectors.kt</code> (137 ISC — © 2026 Lucide Icons and Contributors; 36 MIT Feather-derived — © 2013–present Cole Bemis). Full text: <code>assets/licenses/LUCIDE-LICENSE.txt</code>.</p>
+</li>
 </ul>
-<h2 id="s6">6. Offline License Bundle &amp; Complete Inventory</h2>
-<p>All verbatim license texts are bundled offline in <strong><code>app/src/main/assets/licenses/</code></strong> (accessible via <strong>Settings → Legal → Licenses</strong>):</p>
+<hr>
+<h2 id="6-offline-license-bundle--complete-inventory">6. Offline License Bundle &amp; Complete Inventory</h2>
+<p>All verbatim license texts are bundled offline in <strong><code>app/src/main/assets/licenses/</code></strong> (accessible via <strong>Settings → Legal → Open Source Licenses</strong>):</p>
 <ul>
 <li><code>THIRD_PARTY_NOTICES.txt</code></li>
 <li><code>LGPL-2.1.txt</code></li>
 <li><code>APACHE-2.0.txt</code></li>
+<li><code>LUCIDE-LICENSE.txt</code></li>
 <li><code>LLVM-EXCEPTION.txt</code></li>
 <li><code>ZLIB-LICENSE.txt</code></li>
 <li><code>MIT-GL-TRANSITIONS.txt</code></li>
@@ -160,6 +168,7 @@
 <li><code>BSD-2-CLAUSE-STEREOVIEWER.txt</code></li>
 <li><code>GL_TRANSITIONS_ATTRIBUTION.txt</code></li>
 </ul>
+<p>For the full technical dependency audit, see <a href="THIRD_PARTY_LICENSES.md"><code>docs/THIRD_PARTY_LICENSES.md</code></a>, and for copyright/DMCA notices, see <a href="COPYRIGHT_NOTICE.md"><code>docs/COPYRIGHT_NOTICE.md</code></a>.</p>
 </div>
 </div>
 </body>
